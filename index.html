@@ -975,6 +975,8 @@
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const MAX_CONNECTIONS_PER_NODE = 3;
       let width = 0, height = 0, dpr = 1, nodes = [], squares = [], edges = [], raf = 0;
+      let positions = [], lastConnectionUpdate = -Infinity;
+      const CONNECTION_UPDATE_INTERVAL = 120;
       let currentScrollY = window.scrollY;
       let targetScrollY = window.scrollY;
       const rand = (min, max) => min + Math.random() * (max - min);
@@ -1015,12 +1017,13 @@
           outline: Math.random() > .66
         }));
         edges = [];
+        positions = nodes.map(() => ({ x: 0, y: 0 }));
+        lastConnectionUpdate = -Infinity;
       }
 
-      function nodePosition(node, time, scrollOffset) {
-        let x = node.x + Math.sin(time * node.speed + node.phase) * node.driftX;
-        let y = node.y + Math.cos(time * node.speed * .84 + node.phaseY) * node.driftY - (scrollOffset * 0.18);
-        return { x, y };
+      function nodePosition(node, time, scrollOffset, position) {
+        position.x = node.x + Math.sin(time * node.speed + node.phase) * node.driftX;
+        position.y = node.y + Math.cos(time * node.speed * .84 + node.phaseY) * node.driftY - (scrollOffset * 0.18);
       }
 
       function drawSquares(time, scrollOffset) {
@@ -1067,8 +1070,8 @@
         for (const edge of edges) {
           degree[edge.a]++;
           degree[edge.b]++;
-          existing.add(`${edge.a}:${edge.b}`);
-          existing.add(`${edge.b}:${edge.a}`);
+          existing.add(edge.a * nodes.length + edge.b);
+          existing.add(edge.b * nodes.length + edge.a);
         }
 
         let connectedNodesCount = 0;
@@ -1085,7 +1088,7 @@
           for (let i = 0; i < positions.length; i++) {
             if (degree[i] >= MAX_CONNECTIONS_PER_NODE) continue;
             for (let j = i + 1; j < positions.length; j++) {
-              if (degree[j] >= MAX_CONNECTIONS_PER_NODE || existing.has(`${i}:${j}`)) continue;
+              if (degree[j] >= MAX_CONNECTIONS_PER_NODE || existing.has(i * nodes.length + j)) continue;
               const dx = positions[i].x - positions[j].x;
               const dy = positions[i].y - positions[j].y;
               const distance = Math.hypot(dx, dy);
@@ -1116,8 +1119,8 @@
             });
             degree[candidate.a]++;
             degree[candidate.b]++;
-            existing.add(`${candidate.a}:${candidate.b}`);
-            existing.add(`${candidate.b}:${candidate.a}`);
+            existing.add(candidate.a * nodes.length + candidate.b);
+            existing.add(candidate.b * nodes.length + candidate.a);
             added++;
             
             if (wasAZero) connectedNodesCount++;
@@ -1200,8 +1203,15 @@
 
         ctx.clearRect(0, 0, width, height);
         drawSquares(time, currentScrollY);
-        const positions = nodes.map(node => nodePosition(node, time, currentScrollY));
-        updateConnections(positions, time);
+        for (let i = 0; i < nodes.length; i++) {
+          nodePosition(nodes[i], time, currentScrollY, positions[i]);
+        }
+        // Connection topology changes slowly; update it periodically instead of
+        // rebuilding degrees, lookup sets and candidate lists on every frame.
+        if (time - lastConnectionUpdate >= CONNECTION_UPDATE_INTERVAL) {
+          updateConnections(positions, time);
+          lastConnectionUpdate = time;
+        }
         drawConnections(positions, time);
         for (let i = 0; i < nodes.length; i++) drawNode(nodes[i], positions[i].x, positions[i].y, time);
         raf = requestAnimationFrame(draw);
