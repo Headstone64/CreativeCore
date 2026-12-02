@@ -52,7 +52,11 @@
       pointer-events: none;
     }
     .ambient { z-index: -2; overflow: hidden; }
-    #network { z-index: 0; opacity: .8; }
+    #network {
+      z-index: 0;
+      opacity: .8;
+      will-change: transform;
+    }
     .ambient::before, .ambient::after {
       content: "";
       position: absolute;
@@ -196,7 +200,6 @@
     }
     .btn-secondary:hover { transform: translateY(-2px); background: linear-gradient(135deg, rgba(255,255,255,.8), rgba(220,240,255,.5)); border-color: white; box-shadow: 0 10px 24px rgba(50,113,177,.12); }
 
-    /* Single clean 3D curved frosted glass card style (no nested/double internal bubbles) */
     .glass-card {
       position: relative;
       isolation: isolate;
@@ -231,31 +234,42 @@
     .card-eyebrow { display: flex; align-items: center; gap: 10px; color: #0872dc; font-size: 14px; font-weight: 750; }
     .card-eyebrow svg { width: 19px; height: 19px; fill: #1785e9; stroke: #1785e9; }
     .card-corner { margin-left: auto; width: 18px; height: 18px; color: #133a70; }
+    
+    /* Berg-Panorama Dummy Bild Stil */
     .media-frame {
       position: relative; overflow: hidden; isolation: isolate;
-      border-radius: 13px; background: linear-gradient(135deg, #8cc4f4, #cce5ff 58%, #6faee9);
-      border: 1px solid rgba(255,255,255,.66);
+      border-radius: 13px; background: linear-gradient(180deg, #6bb6ff 0%, #a2d2ff 60%, #e3f2fd 100%);
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,.9), inset 0 -2px 6px rgba(45,120,200,.12);
+    }
+    .media-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.4) 40%, rgba(255,255,255,0.4) 42%, transparent 42%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 30%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    /* SVG Berg-Panorama als realistischer Dummy-Ersatz */
+    .mountain-dummy {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
     }
     .featured-media { height: 170px; margin-top: 15px; }
-    .media-placeholder {
-      position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
-      background:
-        radial-gradient(ellipse at 70% 27%, rgba(255,255,255,.55), transparent 28%),
-        linear-gradient(150deg, rgba(39,125,205,.18), transparent 54%),
-        linear-gradient(180deg, #acd3f8 0%, #d7eaff 58%, #8db9dc 100%);
+    
+    .placeholder-label {
+      position: absolute; z-index: 3; right: 12px; bottom: 10px;
+      font-size: 9px; font-weight: 800; letter-spacing: 1.2px;
+      color: rgba(14,64,120,.85); text-transform: uppercase;
+      background: rgba(255,255,255,.85); padding: 3px 7px; border-radius: 4px;
+      backdrop-filter: blur(4px);
     }
-    .media-placeholder::before {
-      content: ""; position: absolute; inset: auto -8% -18%; height: 56%;
-      background: linear-gradient(160deg, rgba(50,116,169,.18), rgba(13,76,138,.42));
-      clip-path: polygon(0 44%, 13% 14%, 23% 38%, 34% 0, 49% 35%, 60% 13%, 77% 40%, 89% 19%, 100% 45%, 100% 100%, 0 100%);
-    }
-    .placeholder-structure { position: relative; width: 42%; height: 66%; opacity: .48; filter: drop-shadow(0 8px 12px rgba(9,65,123,.18)); }
-    .placeholder-structure::before, .placeholder-structure::after { content: ""; position: absolute; bottom: 0; left: 34%; width: 32%; height: 84%; background: linear-gradient(90deg, #5d8fba, #d8edff 47%, #5d8fba); clip-path: polygon(32% 0, 68% 0, 68% 15%, 100% 15%, 100% 100%, 0 100%, 0 15%, 32% 15%); }
-    .placeholder-structure::after { left: 0; width: 30%; height: 51%; opacity: .72; }
-    .placeholder-label { position: absolute; z-index: 2; right: 12px; bottom: 10px; font-size: 9px; font-weight: 800; letter-spacing: 1.1px; color: rgba(9,54,104,.58); text-transform: uppercase; }
-    .media-frame img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
-    .media-frame.has-image img { opacity: 1; }
-    .media-frame.has-image .media-placeholder { opacity: 0; }
     .featured-title { margin: 14px 0 5px; font-size: 19px; letter-spacing: -.45px; font-weight: 760; color: #082553; }
     .featured-description { margin: 0; color: #3a5b84; font-size: 13px; line-height: 1.45; }
     .featured-meta { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 12px; font-weight: 650; color: #123766; }
@@ -280,11 +294,9 @@
     .community-copy .btn { min-height: 44px; padding: 0 21px; }
     .showcase-mosaic { min-height: 230px; position: relative; display: flex; align-items: center; justify-content: center; padding: 8px 0; }
     .mosaic-card { position: absolute; width: 37%; height: 178px; border-radius: 14px; box-shadow: 0 16px 38px rgba(28,92,153,.16); border: 2px solid rgba(255,255,255,.84); }
-    .mosaic-card .media-placeholder { background-color: #a4cdf2; }
-    .mosaic-card.left { left: 5%; transform: rotate(-3deg) translateY(7px); opacity: .77; }
-    .mosaic-card.right { right: 4%; transform: rotate(3deg) translateY(4px); opacity: .72; }
+    .mosaic-card.left { left: 5%; transform: rotate(-3deg) translateY(7px); opacity: .85; }
+    .mosaic-card.right { right: 4%; transform: rotate(3deg) translateY(4px); opacity: .82; }
     .mosaic-card.center { z-index: 2; width: 45%; height: 218px; border-radius: 17px; }
-    .mosaic-card.center .media-placeholder { background: linear-gradient(145deg, #9fc9f2, #e0efff 60%, #80b0df); }
 
     .content-page { padding: 65px 0 90px; }
     .page-heading { max-width: 760px; margin-bottom: 42px; }
@@ -302,7 +314,6 @@
 
     .events-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(280px,.85fr); gap: 24px; align-items: stretch; }
     .events-feature { min-height: 335px; padding: clamp(25px,4vw,45px); border-radius: 23px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
-    /* Rotated 45° background shape/line design matching About section */
     .events-feature::before {
       content: "";
       position: absolute;
@@ -535,8 +546,13 @@
               <svg class="card-corner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
             </div>
             <div class="media-frame featured-media" data-image-frame>
-              <div class="media-placeholder" aria-hidden="true"><div class="placeholder-structure"></div><span class="placeholder-label">Featured image</span></div>
-              <img src="assets/featured-spawn.webp" alt="CreativeCore Spawn — community Minecraft build" loading="lazy">
+              <!-- Berg-Panorama SVG Dummy -->
+              <svg class="mountain-dummy" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,200 0,130 60,90 120,140 210,60 310,130 400,70 400,200" fill="#2d6a9f" opacity="0.6"/>
+                <polygon points="0,200 0,160 80,110 160,170 260,90 350,150 400,120 400,200" fill="#1b4965" opacity="0.8"/>
+                <circle cx="320" cy="50" r="18" fill="#fff" opacity="0.9"/>
+              </svg>
+              <span class="placeholder-label">Dummy Panorama</span>
             </div>
             <h2 class="featured-title">CreativeCore Spawn</h2>
             <p class="featured-description">Our main community world spawn, built collectively by everyone.</p>
@@ -571,17 +587,27 @@
             <button class="btn btn-primary" type="button" data-view="about">Meet the team <span aria-hidden="true">→</span></button>
           </div>
           <div class="showcase-mosaic" aria-label="CreativeCore community project gallery">
-            <div class="mosaic-card left media-frame" data-image-frame>
-              <div class="media-placeholder" aria-hidden="true"><div class="placeholder-structure"></div></div>
-              <img src="assets/community-project-02.webp" alt="Community project showcase, view two" loading="lazy">
+            <div class="mosaic-card left media-frame">
+              <svg class="mountain-dummy" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,200 0,120 70,80 140,150 250,70 340,140 400,90 400,200" fill="#2d6a9f" opacity="0.6"/>
+                <polygon points="0,200 0,150 90,100 180,160 280,95 370,140 400,110 400,200" fill="#1b4965" opacity="0.8"/>
+              </svg>
+              <span class="placeholder-label">Dummy View 2</span>
             </div>
-            <div class="mosaic-card right media-frame" data-image-frame>
-              <div class="media-placeholder" aria-hidden="true"><div class="placeholder-structure"></div></div>
-              <img src="assets/community-project-03.webp" alt="Community project showcase, view three" loading="lazy">
+            <div class="mosaic-card right media-frame">
+              <svg class="mountain-dummy" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,200 0,110 90,70 170,130 270,50 360,120 400,80 400,200" fill="#2d6a9f" opacity="0.6"/>
+                <polygon points="0,200 0,140 70,95 150,150 250,85 350,135 400,100 400,200" fill="#1b4965" opacity="0.8"/>
+              </svg>
+              <span class="placeholder-label">Dummy View 3</span>
             </div>
-            <div class="mosaic-card center media-frame" data-image-frame>
-              <div class="media-placeholder" aria-hidden="true"><div class="placeholder-structure"></div></div>
-              <img src="assets/community-project-01.webp" alt="CreativeCore featured community build" loading="lazy">
+            <div class="mosaic-card center media-frame">
+              <svg class="mountain-dummy" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,200 0,100 80,50 160,120 240,40 330,110 400,60 400,200" fill="#2d6a9f" opacity="0.6"/>
+                <polygon points="0,200 0,130 100,80 200,140 300,70 380,130 400,90 400,200" fill="#1b4965" opacity="0.8"/>
+                <circle cx="100" cy="40" r="14" fill="#fff" opacity="0.9"/>
+              </svg>
+              <span class="placeholder-label">Dummy Panorama</span>
             </div>
           </div>
         </section>
@@ -597,9 +623,12 @@
         </div>
         <div class="project-grid">
           <article class="project-card glass-card">
-            <div class="project-media media-frame" data-image-frame>
-              <div class="media-placeholder" aria-hidden="true"><div class="placeholder-structure"></div><span class="placeholder-label">Project image</span></div>
-              <img src="assets/featured-spawn.webp" alt="CreativeCore Spawn Minecraft project" loading="lazy">
+            <div class="project-media media-frame">
+              <svg class="mountain-dummy" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,200 0,130 60,90 120,140 210,60 310,130 400,70 400,200" fill="#2d6a9f" opacity="0.6"/>
+                <polygon points="0,200 0,160 80,110 160,170 260,90 350,150 400,120 400,200" fill="#1b4965" opacity="0.8"/>
+              </svg>
+              <span class="placeholder-label">Dummy Panorama</span>
             </div>
             <div class="project-body">
               <div class="project-tag">Minecraft · World</div>
@@ -609,9 +638,12 @@
             </div>
           </article>
           <article class="project-card glass-card">
-            <div class="project-media media-frame" data-image-frame>
-              <div class="media-placeholder" aria-hidden="true"><div class="placeholder-structure"></div><span class="placeholder-label">Image slot 02</span></div>
-              <img src="assets/project-code-lab.webp" alt="Programming and technology community project" loading="lazy">
+            <div class="project-media media-frame">
+              <svg class="mountain-dummy" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,200 0,110 90,70 170,130 270,50 360,120 400,80 400,200" fill="#2d6a9f" opacity="0.6"/>
+                <polygon points="0,200 0,140 70,95 150,150 250,85 350,135 400,100 400,200" fill="#1b4965" opacity="0.8"/>
+              </svg>
+              <span class="placeholder-label">Dummy Code Lab</span>
             </div>
             <div class="project-body">
               <div class="project-tag">Code · Labs</div>
@@ -621,9 +653,12 @@
             </div>
           </article>
           <article class="project-card glass-card">
-            <div class="project-media media-frame" data-image-frame>
-              <div class="media-placeholder" aria-hidden="true"><div class="placeholder-structure"></div><span class="placeholder-label">Image slot 03</span></div>
-              <img src="assets/project-workshop.webp" alt="Creative engineering and maker project" loading="lazy">
+            <div class="project-media media-frame">
+              <svg class="mountain-dummy" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,200 0,100 80,50 160,120 240,40 330,110 400,60 400,200" fill="#2d6a9f" opacity="0.6"/>
+                <polygon points="0,200 0,130 100,80 200,140 300,70 380,130 400,90 400,200" fill="#1b4965" opacity="0.8"/>
+              </svg>
+              <span class="placeholder-label">Dummy Workshop</span>
             </div>
             <div class="project-body">
               <div class="project-tag">Workshop · Builds</div>
@@ -751,24 +786,22 @@
     const initialView = location.hash.slice(1);
     if (initialView && views.some(view => view.dataset.page === initialView)) showView(initialView, false);
 
-    document.querySelectorAll("[data-image-frame] img").forEach(img => {
-      const frame = img.closest("[data-image-frame]");
-      const markLoaded = () => frame.classList.add("has-image");
-      img.addEventListener("load", markLoaded, { once: true });
-      if (img.complete && img.naturalWidth > 0) markLoaded();
-    });
-
-    // Autonomous background network (completely ignoring mouse cursor).
+    // Autonomous background network with smooth scroll parallax effect and 80%+ connectivity logic.
     (() => {
       const canvas = document.getElementById("network");
       const ctx = canvas.getContext("2d", { alpha: true });
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const MAX_CONNECTIONS_PER_NODE = 3;
       let width = 0, height = 0, dpr = 1, nodes = [], squares = [], edges = [], raf = 0;
-      let nextEdgeBuild = 0;
+      let currentScrollY = window.scrollY;
+      let targetScrollY = window.scrollY;
       const rand = (min, max) => min + Math.random() * (max - min);
       const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
       const smooth = t => t * t * (3 - 2 * t);
+
+      window.addEventListener("scroll", () => {
+        targetScrollY = window.scrollY;
+      }, { passive: true });
 
       function resize() {
         width = window.innerWidth;
@@ -800,19 +833,18 @@
           outline: Math.random() > .66
         }));
         edges = [];
-        nextEdgeBuild = 0;
       }
 
-      function nodePosition(node, time) {
+      function nodePosition(node, time, scrollOffset) {
         let x = node.x + Math.sin(time * node.speed + node.phase) * node.driftX;
-        let y = node.y + Math.cos(time * node.speed * .84 + node.phaseY) * node.driftY;
+        let y = node.y + Math.cos(time * node.speed * .84 + node.phaseY) * node.driftY - (scrollOffset * 0.18);
         return { x, y };
       }
 
-      function drawSquares(time) {
+      function drawSquares(time, scrollOffset) {
         for (const square of squares) {
           const x = square.x + Math.sin(time * square.speed + square.phase) * square.driftX;
-          const y = square.y + Math.cos(time * square.speed * .9 + square.phase) * square.driftY;
+          const y = square.y + Math.cos(time * square.speed * .9 + square.phase) * square.driftY - (scrollOffset * 0.12);
           const size = square.size;
           const pulse = .76 + .24 * Math.sin(time * .00045 + square.phase);
           ctx.save();
@@ -847,8 +879,6 @@
 
       function updateConnections(positions, time) {
         edges = edges.filter(edge => time - edge.start < edge.buildDuration + edge.holdDuration + edge.fadeDuration);
-        if (time < nextEdgeBuild) return;
-        nextEdgeBuild = time + rand(230, 460);
 
         const degree = new Uint8Array(nodes.length);
         const existing = new Set();
@@ -856,42 +886,60 @@
           degree[edge.a]++;
           degree[edge.b]++;
           existing.add(`${edge.a}:${edge.b}`);
+          existing.add(`${edge.b}:${edge.a}`);
         }
 
-        const maxDistance = Math.min(258, Math.max(168, width * .155));
-        const candidates = [];
-        for (let i = 0; i < positions.length; i++) {
-          if (degree[i] >= MAX_CONNECTIONS_PER_NODE) continue;
-          for (let j = i + 1; j < positions.length; j++) {
-            if (degree[j] >= MAX_CONNECTIONS_PER_NODE || existing.has(`${i}:${j}`)) continue;
-            const dx = positions[i].x - positions[j].x;
-            const dy = positions[i].y - positions[j].y;
-            const distance = Math.hypot(dx, dy);
-            if (distance > maxDistance) continue;
-            const score = distance + rand(0, 48);
-            candidates.push({ a: i, b: j, distance, score });
-          }
+        let connectedNodesCount = 0;
+        for (let i = 0; i < nodes.length; i++) {
+          if (degree[i] > 0) connectedNodesCount++;
         }
-        candidates.sort((a, b) => a.score - b.score);
-        const target = Math.round(rand(3, 6));
-        let created = 0;
-        for (const candidate of candidates) {
-          if (created >= target) break;
-          if (degree[candidate.a] >= MAX_CONNECTIONS_PER_NODE || degree[candidate.b] >= MAX_CONNECTIONS_PER_NODE) continue;
-          edges.push({
-            a: candidate.a,
-            b: candidate.b,
-            start: time + rand(0, 150),
-            buildDuration: rand(680, 1380),
-            holdDuration: rand(8200, 14200),
-            fadeDuration: rand(1700, 2900),
-            distance: candidate.distance,
-            bright: Math.random() > .72
-          });
-          degree[candidate.a]++;
-          degree[candidate.b]++;
-          existing.add(`${candidate.a}:${candidate.b}`);
-          created++;
+
+        const targetConnectedNodes = nodes.length * 0.8;
+
+        if (connectedNodesCount < targetConnectedNodes || edges.length < nodes.length * 0.6) {
+          const maxDistance = Math.min(258, Math.max(168, width * .155));
+          const candidates = [];
+          
+          for (let i = 0; i < positions.length; i++) {
+            if (degree[i] >= MAX_CONNECTIONS_PER_NODE) continue;
+            for (let j = i + 1; j < positions.length; j++) {
+              if (degree[j] >= MAX_CONNECTIONS_PER_NODE || existing.has(`${i}:${j}`)) continue;
+              const dx = positions[i].x - positions[j].x;
+              const dy = positions[i].y - positions[j].y;
+              const distance = Math.hypot(dx, dy);
+              if (distance > maxDistance) continue;
+              
+              let priorityBonus = (degree[i] === 0 || degree[j] === 0) ? -50 : 0;
+              const score = distance + priorityBonus + rand(0, 20);
+              candidates.push({ a: i, b: j, distance, score });
+            }
+          }
+          candidates.sort((a, b) => a.score - b.score);
+
+          let added = 0;
+          for (const candidate of candidates) {
+            if (degree[candidate.a] >= MAX_CONNECTIONS_PER_NODE || degree[candidate.b] >= MAX_CONNECTIONS_PER_NODE) continue;
+            edges.push({
+              a: candidate.a,
+              b: candidate.b,
+              start: time,
+              buildDuration: 500,
+              holdDuration: rand(9000, 15000),
+              fadeDuration: 2000,
+              distance: candidate.distance,
+              bright: Math.random() > .72
+            });
+            degree[candidate.a]++;
+            degree[candidate.b]++;
+            existing.add(`${candidate.a}:${candidate.b}`);
+            existing.add(`${candidate.b}:${candidate.a}`);
+            added++;
+            
+            if (degree[candidate.a] > 0 && degree[candidate.a] === 1) connectedNodesCount++;
+            if (degree[candidate.b] > 0 && degree[candidate.b] === 1) connectedNodesCount++;
+
+            if (connectedNodesCount >= targetConnectedNodes && added > 4) break;
+          }
         }
       }
 
@@ -963,9 +1011,11 @@
       }
 
       function draw(time) {
+        currentScrollY += (targetScrollY - currentScrollY) * 0.1;
+
         ctx.clearRect(0, 0, width, height);
-        drawSquares(time);
-        const positions = nodes.map(node => nodePosition(node, time));
+        drawSquares(time, currentScrollY);
+        const positions = nodes.map(node => nodePosition(node, time, currentScrollY));
         updateConnections(positions, time);
         drawConnections(positions, time);
         for (let i = 0; i < nodes.length; i++) drawNode(nodes[i], positions[i].x, positions[i].y, time);
@@ -993,7 +1043,7 @@
           degree[p.i]++; degree[p.j]++;
           ctx.beginPath(); ctx.moveTo(positions[p.i].x, positions[p.i].y); ctx.lineTo(positions[p.j].x, positions[p.j].y); ctx.stroke();
         }
-        drawSquares(0);
+        drawSquares(0, 0);
         for (let i = 0; i < nodes.length; i++) drawNode(nodes[i], positions[i].x, positions[i].y, 0);
       }
       function stop() {
