@@ -106,7 +106,8 @@
       gap: 28px;
     }
     .brand { display: inline-flex; align-items: center; gap: 13px; width: fit-content; min-width: 0; }
-    .brand-mark { width: 52px; height: 52px; flex: 0 0 auto; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 5px 9px rgba(12,104,210,.20)); }
+    .brand-mark { width: 52px; height: 52px; flex: 0 0 auto; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 5px 9px rgba(12,104,210,.20)); transition: transform .35s var(--ease); }
+    .brand:hover .brand-mark { transform: scale(1.07); }
     .brand-name { font-size: 25px; letter-spacing: -.9px; font-weight: 780; white-space: nowrap; }
     .main-nav { display: flex; align-items: center; gap: 24px; height: 100%; }
     .nav-link {
@@ -124,7 +125,8 @@
       cursor: pointer;
       transition: color .22s ease;
     }
-    .nav-link svg { width: 19px; height: 19px; stroke-width: 2; }
+    .nav-link svg { width: 19px; height: 19px; stroke-width: 2; transition: transform .25s var(--ease); }
+    .nav-link:hover svg { transform: translateY(-2px); }
     .nav-link::after {
       content: "";
       position: absolute;
@@ -150,7 +152,8 @@
       transition: transform .22s var(--ease), box-shadow .22s ease, filter .22s ease;
     }
     .join-top:hover, .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(13,116,220,.25), inset 0 1px 0 rgba(255,255,255,.4); filter: saturate(1.08); }
-    .join-top svg { width: 17px; height: 17px; }
+    .join-top svg { width: 17px; height: 17px; transition: transform .25s var(--ease); }
+    .join-top:hover svg { transform: scale(1.08); }
     .mobile-toggle { display: none; width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,.7); background: rgba(245,250,255,.62); cursor: pointer; }
 
     main { min-height: calc(100vh - 88px); position: relative; z-index: 1; }
@@ -158,6 +161,16 @@
     .view { display: none; animation: view-in .45s var(--ease) both; }
     .view.is-active { display: block; }
     @keyframes view-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Subtle Staggered Entrance Animations on Tab Switch */
+    @keyframes item-rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view.is-active .stagger-1 { animation: item-rise .55s var(--ease) .04s both; }
+    .view.is-active .stagger-2 { animation: item-rise .55s var(--ease) .11s both; }
+    .view.is-active .stagger-3 { animation: item-rise .55s var(--ease) .18s both; }
+    .view.is-active .stagger-4 { animation: item-rise .55s var(--ease) .25s both; }
 
     .discover { padding: 48px 0 76px; }
     .hero-grid {
@@ -174,8 +187,19 @@
       border: 1px solid rgba(255,255,255,.72); border-radius: 22px;
       background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(110,181,247,.08));
       box-shadow: inset 0 0 34px rgba(255,255,255,.28), 0 20px 50px rgba(50,130,207,.06);
+      transition: transform .6s var(--ease);
     }
-    .hero-emblem { width: 82%; max-width: 208px; height: auto; aspect-ratio: 1; object-fit: contain; image-rendering: pixelated; position: relative; filter: drop-shadow(0 14px 16px rgba(0,92,190,.22)); }
+    .hero-emblem-wrap:hover::before { transform: rotate(52deg) scale(1.03); }
+    .hero-emblem {
+      width: 82%; max-width: 208px; height: auto; aspect-ratio: 1; object-fit: contain;
+      image-rendering: pixelated; position: relative;
+      filter: drop-shadow(0 14px 16px rgba(0,92,190,.22));
+      animation: orb-float 6.5s ease-in-out infinite;
+    }
+    @keyframes orb-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
     .hero-copy { padding: 8px 0; }
     .hero-title { margin: 0; color: #071f50; font-size: clamp(52px, 5.2vw, 82px); line-height: .99; letter-spacing: -4.7px; font-weight: 790; }
     .hero-title span { display: block; color: #0875e6; }
@@ -187,7 +211,12 @@
       font-size: 14px; font-weight: 700; cursor: pointer;
       transition: transform .22s var(--ease), box-shadow .22s ease, background .22s ease, border-color .22s ease;
     }
-    .btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .btn svg { width: 18px; height: 18px; flex: 0 0 auto; transition: transform .25s var(--ease); }
+    .btn:hover svg { transform: scale(1.1); }
+    .btn .arrow-icon { display: inline-block; transition: transform .22s var(--ease); }
+    .btn:hover .arrow-icon { transform: translateX(3px); }
+    .btn:hover .arrow-diag { transform: translate(2px, -2px); }
+
     .btn-primary { color: white; background: linear-gradient(105deg, #096fdf, #28a9f2); border-color: rgba(255,255,255,.38); box-shadow: 0 8px 19px rgba(13,115,218,.2), inset 0 1px 0 rgba(255,255,255,.28); }
     .btn-primary:hover { transform: translateY(-2px); }
     .btn-secondary {
@@ -200,7 +229,7 @@
     }
     .btn-secondary:hover { transform: translateY(-2px); background: linear-gradient(135deg, rgba(255,255,255,.8), rgba(220,240,255,.5)); border-color: white; box-shadow: 0 10px 24px rgba(50,113,177,.12); }
 
-    /* Single clean 3D curved frosted glass card style */
+    /* Clean 3D curved frosted glass card style (NO swipe sheen) */
     .glass-card {
       position: relative;
       isolation: isolate;
@@ -233,8 +262,10 @@
       align-self: center;
     }
     .card-eyebrow { display: flex; align-items: center; gap: 10px; color: #0872dc; font-size: 14px; font-weight: 750; }
-    .card-eyebrow svg { width: 19px; height: 19px; fill: #1785e9; stroke: #1785e9; }
-    .card-corner { margin-left: auto; width: 18px; height: 18px; color: #133a70; }
+    .card-eyebrow svg { width: 19px; height: 19px; fill: #1785e9; stroke: #1785e9; transition: transform .3s var(--ease); }
+    .glass-card:hover .card-eyebrow svg { transform: scale(1.1); }
+    .card-corner { margin-left: auto; width: 18px; height: 18px; color: #133a70; transition: transform .25s var(--ease); }
+    .featured-card:hover .card-corner { transform: translate(2px, -2px); }
     .media-frame {
       position: relative; overflow: hidden; isolation: isolate;
       border-radius: 13px; background: linear-gradient(135deg, #d4ecff, #aed7ff 58%, #85bffd);
@@ -243,7 +274,7 @@
     }
     .featured-media { height: 170px; margin-top: 15px; }
 
-    /* Mountain Panorama Dummy Placeholder */
+    /* Mountain Panorama Dummy Placeholder with Zoom */
     .media-placeholder {
       position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
       background: linear-gradient(180deg, #b8dcff 0%, #d8ecff 55%, #eef7ff 100%);
@@ -255,7 +286,9 @@
       height: 100%;
       object-fit: cover;
       pointer-events: none;
+      transition: transform .5s var(--ease);
     }
+    .glass-card:hover .mountain-svg { transform: scale(1.045); }
     .placeholder-label {
       position: absolute; z-index: 2; right: 10px; bottom: 9px;
       font-size: 9px; font-weight: 800; letter-spacing: 1px;
@@ -266,13 +299,15 @@
       box-shadow: 0 2px 8px rgba(15, 72, 138, 0.08);
     }
 
-    .media-frame img.real-img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
+    .media-frame img.real-img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease, transform .5s var(--ease); }
+    .glass-card:hover .media-frame img.real-img { transform: scale(1.045); }
     .media-frame.has-image img.real-img { opacity: 1; }
     .media-frame.has-image .media-placeholder { opacity: 0; }
     .featured-title { margin: 14px 0 5px; font-size: 19px; letter-spacing: -.45px; font-weight: 760; color: #082553; }
     .featured-description { margin: 0; color: #3a5b84; font-size: 13px; line-height: 1.45; }
     .featured-meta { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 12px; font-weight: 650; color: #123766; }
-    .featured-meta svg { width: 16px; height: 16px; }
+    .featured-meta svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+    .glass-card:hover .featured-meta svg { transform: scale(1.05); }
     .text-link { appearance: none; -webkit-appearance: none; margin: 0 0 0 auto; padding: 2px 0 2px 8px; border: 0; border-radius: 0; background: transparent; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: flex-end; gap: 6px; color: #006ed7; font: inherit; font-size: 12px; font-weight: 750; line-height: 1.35; white-space: nowrap; cursor: pointer; transition: gap .2s ease, color .2s ease; }
     .text-link:hover { gap: 10px; color: #004fae; }
     .text-link:focus-visible { outline: 2px solid rgba(0,110,215,.5); outline-offset: 4px; border-radius: 4px; }
@@ -280,22 +315,33 @@
     .value-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 45px; }
     .value-card { min-height: 92px; padding: 17px 25px; display: flex; align-items: center; gap: 24px; border-radius: 17px; }
     .value-card:hover { transform: translateY(-3px); }
-    .value-icon { width: 52px; height: 52px; display: grid; place-items: center; color: #0c8bed; flex: 0 0 auto; }
+    .value-icon { width: 52px; height: 52px; display: grid; place-items: center; color: #0c8bed; flex: 0 0 auto; transition: transform .3s var(--ease); }
+    .value-card:hover .value-icon { transform: scale(1.12); }
     .value-icon svg { width: 43px; height: 43px; stroke-width: 2.2; }
     .value-card h3 { margin: 0; color: #0a2857; font-size: 16px; letter-spacing: -.3px; }
     .value-card p { margin: 5px 0 0; color: #3c5a80; font-size: 13px; }
 
     .community-section { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: center; margin-top: 66px; }
     .section-kicker { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; color: #0874dd; font-size: 14px; font-weight: 750; }
-    .section-kicker::before { content: ""; width: 38px; height: 2px; border-radius: 5px; background: #1687e8; }
+    .section-kicker::before { content: ""; width: 38px; height: 2px; border-radius: 5px; background: #1687e8; transition: width .35s var(--ease); }
+    .community-copy:hover .section-kicker::before, .page-heading:hover .section-kicker::before { width: 52px; }
     .community-copy h2, .page-heading h1 { margin: 0; color: #082453; font-size: clamp(29px, 3vw, 37px); line-height: 1.12; letter-spacing: -1.35px; font-weight: 780; }
     .community-copy p { max-width: 520px; margin: 13px 0 20px; color: #315681; font-size: 15px; line-height: 1.48; }
     .community-copy .btn { min-height: 44px; padding: 0 21px; }
+    
+    /* Interactive Showcase Mosaic with subtle fanning on hover */
     .showcase-mosaic { min-height: 230px; position: relative; display: flex; align-items: center; justify-content: center; padding: 8px 0; }
-    .mosaic-card { position: absolute; width: 37%; height: 178px; border-radius: 14px; box-shadow: 0 16px 38px rgba(28,92,153,.16); border: 2px solid rgba(255,255,255,.84); }
+    .mosaic-card {
+      position: absolute; width: 37%; height: 178px; border-radius: 14px;
+      box-shadow: 0 16px 38px rgba(28,92,153,.16); border: 2px solid rgba(255,255,255,.84);
+      transition: transform .42s var(--ease), box-shadow .42s var(--ease);
+    }
     .mosaic-card.left { left: 5%; transform: rotate(-3deg) translateY(7px); opacity: .88; }
     .mosaic-card.right { right: 4%; transform: rotate(3deg) translateY(4px); opacity: .86; }
     .mosaic-card.center { z-index: 2; width: 45%; height: 218px; border-radius: 17px; }
+    .showcase-mosaic:hover .mosaic-card.left { transform: rotate(-6deg) translate(-10px, 4px); }
+    .showcase-mosaic:hover .mosaic-card.right { transform: rotate(6deg) translate(10px, 2px); }
+    .showcase-mosaic:hover .mosaic-card.center { transform: translateY(-4px) scale(1.02); box-shadow: 0 22px 46px rgba(28,92,153,.22); }
 
     .content-page { padding: 65px 0 90px; }
     .page-heading { max-width: 760px; margin-bottom: 42px; }
@@ -310,11 +356,13 @@
     .project-body h2 { margin: 9px 0 7px; font-size: 20px; letter-spacing: -.45px; }
     .project-body p { margin: 0; color: #3d5d83; font-size: 14px; line-height: 1.5; }
     .project-footer { display: flex; align-items: center; margin-top: 18px; color: #0b70d5; font-size: 13px; font-weight: 700; }
+    .project-footer span { transition: transform .25s var(--ease); }
+    .project-card:hover .project-footer span { transform: translate(3px, -3px); }
 
     .events-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(280px,.85fr); gap: 24px; align-items: stretch; }
     .events-feature { min-height: 335px; padding: clamp(25px,4vw,45px); border-radius: 23px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
     
-    /* Rotated 45° background shape/line design with fly-in animation when Events tab is opened */
+    /* Rotated 45° background shape with fly-in animation when Events tab is opened */
     .events-feature::before {
       content: "";
       position: absolute;
@@ -348,9 +396,21 @@
     .events-feature .btn { align-self: flex-start; position: relative; z-index: 1; }
     .event-side { padding: 26px; border-radius: 22px; }
     .event-side h3 { margin: 0 0 20px; font-size: 18px; }
-    .event-note { display: flex; gap: 14px; padding: 15px 0; border-top: 1px solid rgba(255,255,255,.75); }
+    
+    /* Staggered fade-in for event notes */
+    @keyframes note-fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .event-note { display: flex; gap: 14px; padding: 15px 0; border-top: 1px solid rgba(255,255,255,.75); transition: transform .25s var(--ease); }
+    .event-note:hover { transform: translateX(4px); }
     .event-note:first-of-type { border-top: 0; padding-top: 0; }
-    .event-note svg { flex: 0 0 auto; width: 21px; height: 21px; color: #087add; }
+    .view.is-active .event-side .event-note:nth-child(2) { animation: note-fade-in .5s var(--ease) .1s both; }
+    .view.is-active .event-side .event-note:nth-child(3) { animation: note-fade-in .5s var(--ease) .18s both; }
+    .view.is-active .event-side .event-note:nth-child(4) { animation: note-fade-in .5s var(--ease) .26s both; }
+
+    .event-note svg { flex: 0 0 auto; width: 21px; height: 21px; color: #087add; transition: transform .25s var(--ease); }
+    .event-note:hover svg { transform: scale(1.15); }
     .event-note strong { display: block; font-size: 14px; }
     .event-note span { display: block; margin-top: 4px; color: #456487; font-size: 12px; line-height: 1.4; }
     .event-disclaimer { margin: 18px 0 0; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.75); color: #5a7393; font-size: 11px; line-height: 1.45; }
@@ -360,13 +420,45 @@
     .about-panel h2 { margin: 0 0 13px; font-size: 22px; letter-spacing: -.65px; }
     .about-panel p { margin: 0; color: #3b5d84; line-height: 1.62; font-size: 15px; }
     .about-principles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 25px; }
-    .principle { padding: 17px; border-radius: 15px; border: 1px solid rgba(255,255,255,.7); background: rgba(246,251,255,.40); }
-    .principle svg { width: 22px; height: 22px; color: #087be5; }
+    
+    /* Staggered fade-in for the four core value principles */
+    @keyframes principle-fade-in {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .principle { padding: 17px; border-radius: 15px; border: 1px solid rgba(255,255,255,.7); background: rgba(246,251,255,.40); transition: transform .25s var(--ease), background .25s ease; }
+    .principle:hover { transform: translateY(-2px); background: rgba(255,255,255,.62); }
+    .view.is-active .about-principles .principle:nth-child(1) { animation: principle-fade-in .5s var(--ease) .08s both; }
+    .view.is-active .about-principles .principle:nth-child(2) { animation: principle-fade-in .5s var(--ease) .15s both; }
+    .view.is-active .about-principles .principle:nth-child(3) { animation: principle-fade-in .5s var(--ease) .22s both; }
+    .view.is-active .about-principles .principle:nth-child(4) { animation: principle-fade-in .5s var(--ease) .29s both; }
+
+    .principle svg { width: 22px; height: 22px; color: #087be5; transition: transform .25s var(--ease); }
+    .principle:hover svg { transform: scale(1.15); }
     .principle h3 { margin: 10px 0 4px; font-size: 14px; }
     .principle p { font-size: 12px; line-height: 1.45; }
     .about-mark { display: grid; place-items: center; min-height: 310px; position: relative; overflow: hidden; }
-    .about-mark::before { content: ""; position: absolute; width: 290px; height: 290px; border: 1px solid rgba(255,255,255,.78); transform: rotate(45deg); border-radius: 35px; background: linear-gradient(145deg,rgba(255,255,255,.17),rgba(83,165,239,.08)); }
-    .about-mark .about-orb { width: 190px; height: 190px; object-fit: contain; image-rendering: pixelated; position: relative; filter: drop-shadow(0 18px 18px rgba(0,90,183,.24)); }
+    
+    /* Matching fly-in animation for the About card's rotated 45° frame */
+    .about-mark::before {
+      content: "";
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: 35px;
+      background: linear-gradient(145deg,rgba(255,255,255,.17),rgba(83,165,239,.08));
+      transform: rotate(25deg) scale(0.84);
+      opacity: 0;
+    }
+    .view.is-active .about-mark::before {
+      animation: about-diamond-in .85s cubic-bezier(.16, .88, .28, 1) .14s forwards;
+    }
+    @keyframes about-diamond-in {
+      0% { opacity: 0; transform: rotate(22deg) scale(0.82); }
+      100% { opacity: 1; transform: rotate(45deg) scale(1); }
+    }
+    .about-mark .about-orb { width: 190px; height: 190px; object-fit: contain; image-rendering: pixelated; position: relative; filter: drop-shadow(0 18px 18px rgba(0,90,183,.24)); animation: orb-float 6.5s ease-in-out infinite; }
     .about-mark span { position: absolute; bottom: 27px; color: #0b6fd0; font-size: 11px; letter-spacing: 2px; font-weight: 800; }
 
     .site-footer { border-top: 1px solid rgba(255,255,255,.52); background: rgba(226,241,255,.25); }
@@ -374,7 +466,7 @@
     .footer-brand { display: inline-flex; align-items: center; gap: 9px; color: #173c6d; font-weight: 760; }
     .footer-brand img { width: 26px; height: 26px; image-rendering: pixelated; object-fit: contain; }
     .footer-links { display: flex; gap: 20px; }
-    .footer-links button { border: 0; background: none; color: #315681; font-size: 12px; cursor: pointer; padding: 6px 0; }
+    .footer-links button { border: 0; background: none; color: #315681; font-size: 12px; cursor: pointer; padding: 6px 0; transition: color .2s ease; }
     .footer-links button:hover { color: #006ed7; }
 
     @media (max-width: 1120px) {
@@ -472,6 +564,7 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       #network { display: none; }
       .events-feature::before { opacity: 1 !important; transform: translate(0, 0) rotate(45deg) scale(1) !important; }
+      .about-mark::before { opacity: 1 !important; transform: rotate(45deg) scale(1) !important; }
     }
 
     html {
@@ -491,6 +584,7 @@
     @media (prefers-reduced-transparency: reduce) {
       .glass-card { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(222,239,255,.95); }
     }
+    .calendar-card:hover .value-icon { transform: scale(1.12) rotate(-6deg); }
   </style>
 </head>
 <body>
@@ -536,7 +630,7 @@
     <section class="view discover is-active" id="view-discover" data-page="discover" aria-labelledby="hero-title">
       <div class="site-shell">
         <div class="hero-grid">
-          <div class="hero-main">
+          <div class="hero-main stagger-1">
             <div class="hero-emblem-wrap" aria-hidden="true">
               <img class="hero-emblem" src="data:image/webp;base64,UklGRtwDAABXRUJQVlA4WAoAAAAQAAAA/wAA/wAAQUxQSEEAAAABF0AgQFH4f9mNiAg+KIokxcHkmlybwMUnKaL/E8DUEG68w/H4hmdjGp4f/zX09Ds8Hr/8c3w2fvkev41fMV7CPwBWUDggdAMAANAhAJ0BKgABAAE+bTCRRaQjIZhdTFxABsSxt3BgAfwD8AMvP0C8TfrD/CdTfoFyuekX9ExfWKIJv6r2J8A+H/u/9s/aj2ruAenL1N4H7P5/oNaLhokerUpmSPVqUzIv7RT17QRcNEjWUr3BW/NHKbuK3d6d29AK8em4Ip69m4+VGUn6LKsiush9ee2Wpkli+zIH6RSmZubg5GTf6gvG6wY0E4KrYChb6qjWDJyWsomMurXNwcjJv8YREtfteoaErtIuxh43Krqz8uh4M3aoyYkrujUEJA0zZJgG1rHVmn0OYIfEH3Pj/F++qvAgsnwHN3PlvePIlrrnqoeRqu/lMbdi4aJHq1J1MEpBZmSPVqUzJHq1KZkjMAD7EYAABTZNiqmLsxk8YpIOyGIBO76ezAnCAl/9Bnna3SzXP8qOyayfY7A043Xh/EkQcIApcmxVTF2YyeMUkHZFZxZBSZd64fy+Wn+X2d0cXD5IkdN/SzDqqxcqkAr+Xgx1eBfmDeNtr8KSa3rM06P84KlKhw5tUsVnacloK3wPaJEm2N2KB86SaydYZQAM3w5Mbb5zj4QLf1ycCW708Roy9AcgsG34PWhcBaeG61MuqOIiBOBG+5t6PAPc5v/LqJvmRDctlRb0QsBYTfjHMRQM/NFT4iaR/J2Ks+Z2owHGfgck010ORFJHLwwimCNW8kDSQyIjINRke6BD3gijogxfcjGAzGWrVt43AdWDQLjkgsl9+Y8s9D8cI6MkuWfKDIX0BAHkXaM+ymugdlrqmkTHh7RUFMpKCeo9VxUp3EiOXKJ6hSAjjMDSKTBeySOa7MrLQIfUxHuNoUV/ndgmPC89/ZpMECyN+3zvEIxnRRHwU7VTtFREUvAKKrBtE0Xoq1gCWm7TH5+vphuaztkNk07Jj4PwmbQTratBekKE5DkJcwBqXYfixGsLFcPZXB+yrRd7xeMXOAkAn/paC+k87LE1lsMPlhFJwYc/u1RbuUN8VnL3I9W16TlbxeQf5CHbWhT9nPbj4O0AY9pV54lx2N5eJwRJd1BrcpZ74UtqJWiy4FC8dibgOxa3yLCCoswgQfTWfRzBHsAVs+pm9eogTtuSX8kalcU4ZIFe8HW+s2gpAVi0Zmjg9fw4cMXrIABroAEegHpaVHig+RpaolG3x3ZtuxkAAAAAAAAAAAAA" alt="" width="256" height="256">
             </div>
@@ -544,21 +638,19 @@
               <h1 class="hero-title" id="hero-title">A place to <span>create.</span></h1>
               <p class="hero-lead">A cozy corner for builders, makers, and coders, kept running by our dedicated mod team.</p>
               <div class="hero-actions">
-                <!-- Swapped: Primary blue button with Discord icon is now Join Discord -->
                 <a class="btn btn-primary discord-link" href="https://discord.gg/WfF5Ves3B9" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.7 5.1A18.2 18.2 0 0 0 15.2 3.7l-.6 1.2a16.7 16.7 0 0 0-5.2 0l-.6-1.2a18.2 18.2 0 0 0-4.5 1.4C1.5 9.3.7 13.4 1.1 17.4a18.2 18.2 0 0 0 5.5 2.8l1.2-1.9-1.9-.9.5-.4c3.7 1.7 7.7 1.7 11.3 0l.5.4-1.9.9 1.2 1.9a18.2 18.2 0 0 0 5.5-2.8c.5-4.7-.8-8.8-3.3-12.3ZM8.7 14.8c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 .9 2 2.1-.9 2.1-2 2.1Zm6.6 0c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 .9 2 2.1-.9 2.1-2 2.1Z"/></svg>
-                  Join Discord <span aria-hidden="true">↗</span>
+                  Join Discord <span class="arrow-icon arrow-diag" aria-hidden="true">↗</span>
                 </a>
-                <!-- Swapped: Secondary glass button with compass/search icon is now Browse Projects -->
                 <button class="btn btn-secondary" type="button" data-view="projects">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-3 7-4-4z"/></svg>
-                  Browse Projects <span aria-hidden="true">→</span>
+                  Browse Projects <span class="arrow-icon" aria-hidden="true">→</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <article class="featured-card glass-card">
+          <article class="featured-card glass-card stagger-2">
             <div class="card-eyebrow">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
               Featured Project
@@ -604,7 +696,7 @@
           </article>
         </div>
 
-        <div class="value-strip" aria-label="What the community offers">
+        <div class="value-strip stagger-3" aria-label="What the community offers">
           <article class="value-card glass-card">
             <div class="value-icon"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="14" r="8"/><circle cx="9" cy="19" r="6"/><circle cx="39" cy="19" r="6"/><path d="M10 39v-5c0-6 6-10 14-10s14 4 14 10v5z"/><path d="M1 36v-4c0-4 3-7 8-7 2 0 4 .5 5.5 1.6-3 2-4.5 4.5-4.5 7.4v2zM47 36v-4c0-4-3-7-8-7-2 0-4 .5-5.5 1.6 3 2 4.5 4.5 4.5 7.4v2z"/></svg></div>
             <div><h3>Active Community</h3><p>Chat, share, and hang out.</p></div>
@@ -613,18 +705,18 @@
             <div class="value-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="m24 3 19 10.5v21L24 45 5 34.5v-21z"/><path d="m6 13.5 18 10 18-10M24 24v20"/></svg></div>
             <div><h3>Shared Projects</h3><p>Built together over time.</p></div>
           </article>
-          <article class="value-card glass-card">
+          <article class="value-card glass-card calendar-card">
             <div class="value-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="38" height="35" rx="5"/><path d="M15 4v9M33 4v9M5 18h38M15 25h.1M24 25h.1M33 25h.1M15 34h.1M24 34h.1M33 34h.1"/></svg></div>
             <div><h3>Mod Team Maintained</h3><p>Friendly oversight and clean vibes.</p></div>
           </article>
         </div>
 
-        <section class="community-section" aria-labelledby="community-title">
+        <section class="community-section stagger-4" aria-labelledby="community-title">
           <div class="community-copy">
             <div class="section-kicker">Our Team &amp; Vibe</div>
             <h2 id="community-title">More than just a standard Discord.</h2>
             <p>CreativeCore is kept on track by our active moderation team and a relaxed group of regulars who love building stuff.</p>
-            <button class="btn btn-primary" type="button" data-view="about">Meet the team <span aria-hidden="true">→</span></button>
+            <button class="btn btn-primary" type="button" data-view="about">Meet the team <span class="arrow-icon" aria-hidden="true">→</span></button>
           </div>
           <div class="showcase-mosaic" aria-label="CreativeCore community project gallery">
             <div class="mosaic-card left media-frame" data-image-frame>
@@ -677,13 +769,13 @@
 
     <section class="view content-page" id="view-projects" data-page="projects" aria-labelledby="projects-title">
       <div class="site-shell">
-        <div class="page-heading">
+        <div class="page-heading stagger-1">
           <div class="section-kicker">What we make</div>
           <h1 id="projects-title">Community Projects.</h1>
           <p>From Minecraft worlds to simple code experiments — here is what our members have been working on.</p>
         </div>
         <div class="project-grid">
-          <article class="project-card glass-card">
+          <article class="project-card glass-card stagger-2">
             <div class="project-media media-frame" data-image-frame>
               <div class="media-placeholder" aria-hidden="true">
                 <svg class="mountain-svg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
@@ -706,7 +798,7 @@
               <div class="project-footer">Featured build <span style="margin-left:auto">↗</span></div>
             </div>
           </article>
-          <article class="project-card glass-card">
+          <article class="project-card glass-card stagger-3">
             <div class="project-media media-frame" data-image-frame>
               <div class="media-placeholder" aria-hidden="true">
                 <svg class="mountain-svg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
@@ -728,7 +820,7 @@
               <div class="project-footer">Community showcase <span style="margin-left:auto">↗</span></div>
             </div>
           </article>
-          <article class="project-card glass-card">
+          <article class="project-card glass-card stagger-4">
             <div class="project-media media-frame" data-image-frame>
               <div class="media-placeholder" aria-hidden="true">
                 <svg class="mountain-svg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
@@ -756,21 +848,21 @@
 
     <section class="view content-page" id="view-events" data-page="events" aria-labelledby="events-title">
       <div class="site-shell">
-        <div class="page-heading">
+        <div class="page-heading stagger-1">
           <div class="section-kicker">Hangouts &amp; Activities</div>
           <h1 id="events-title">Building together.</h1>
           <p>We regularly hop into voice channels or jump on the server together to work on shared ideas.</p>
         </div>
         <div class="events-layout">
-          <div class="events-feature glass-card">
+          <div class="events-feature glass-card stagger-2">
             <div>
               <div class="section-kicker">Schedule</div>
               <h2>Next session is being planned.</h2>
               <p>Our moderation team coordinates upcoming build nights and community events directly on Discord.</p>
             </div>
-            <a class="btn btn-primary discord-link" href="https://discord.gg/WfF5Ves3B9" target="_blank" rel="noopener noreferrer">Join Discord <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-primary discord-link" href="https://discord.gg/WfF5Ves3B9" target="_blank" rel="noopener noreferrer">Join Discord <span class="arrow-icon arrow-diag" aria-hidden="true">↗</span></a>
           </div>
-          <aside class="event-side glass-card">
+          <aside class="event-side glass-card stagger-3">
             <h3>What we do</h3>
             <div class="event-note">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 12.1V21"/></svg>
@@ -792,13 +884,13 @@
 
     <section class="view content-page" id="view-about" data-page="about" aria-labelledby="about-title">
       <div class="site-shell">
-        <div class="page-heading">
+        <div class="page-heading stagger-1">
           <div class="section-kicker">Behind the Scenes</div>
           <h1 id="about-title">Run by the Mod Team.</h1>
           <p>CreativeCore is primarily held together by our active moderation team, ensuring a friendly and welcoming environment for everyone.</p>
         </div>
         <div class="about-grid">
-          <div class="about-panel glass-card">
+          <div class="about-panel glass-card stagger-2">
             <h2>Our Core Values</h2>
             <p>We believe in keeping things relaxed, helpful, and creative. The moderation team works hard behind the scenes to keep the server running smoothly so members can focus on building.</p>
             <div class="about-principles">
@@ -808,7 +900,7 @@
               <div class="principle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.6V20"/></svg><h3>Strong Community</h3><p>Always welcoming new makers and builders.</p></div>
             </div>
           </div>
-          <div class="about-panel about-mark glass-card" aria-label="CreativeCore emblem">
+          <div class="about-panel about-mark glass-card stagger-3" aria-label="CreativeCore emblem">
             <img class="about-orb" src="data:image/webp;base64,UklGRtwDAABXRUJQVlA4WAoAAAAQAAAA/wAA/wAAQUxQSEEAAAABF0AgQFH4f9mNiAg+KIokxcHkmlybwMUnKaL/E8DUEG68w/H4hmdjGp4f/zX09Ds8Hr/8c3w2fvkev41fMV7CPwBWUDggdAMAANAhAJ0BKgABAAE+bTCRRaQjIZhdTFxABsSxt3BgAfwD8AMvP0C8TfrD/CdTfoFyuekX9ExfWKIJv6r2J8A+H/u/9s/aj2ruAenL1N4H7P5/oNaLhokerUpmSPVqUzIv7RT17QRcNEjWUr3BW/NHKbuK3d6d29AK8em4Ip69m4+VGUn6LKsiush9ee2Wpkli+zIH6RSmZubg5GTf6gvG6wY0E4KrYChb6qjWDJyWsomMurXNwcjJv8YREtfteoaErtIuxh43Krqz8uh4M3aoyYkrujUEJA0zZJgG1rHVmn0OYIfEH3Pj/F++qvAgsnwHN3PlvePIlrrnqoeRqu/lMbdi4aJHq1J1MEpBZmSPVqUzJHq1KZkjMAD7EYAABTZNiqmLsxk8YpIOyGIBO76ezAnCAl/9Bnna3SzXP8qOyayfY7A043Xh/EkQcIApcmxVTF2YyeMUkHZFZxZBSZd64fy+Wn+X2d0cXD5IkdN/SzDqqxcqkAr+Xgx1eBfmDeNtr8KSa3rM06P84KlKhw5tUsVnacloK3wPaJEm2N2KB86SaydYZQAM3w5Mbb5zj4QLf1ycCW708Roy9AcgsG34PWhcBaeG61MuqOIiBOBG+5t6PAPc5v/LqJvmRDctlRb0QsBYTfjHMRQM/NFT4iaR/J2Ks+Z2owHGfgck010ORFJHLwwimCNW8kDSQyIjINRke6BD3gijogxfcjGAzGWrVt43AdWDQLjkgsl9+Y8s9D8cI6MkuWfKDIX0BAHkXaM+ymugdlrqmkTHh7RUFMpKCeo9VxUp3EiOXKJ6hSAjjMDSKTBeySOa7MrLQIfUxHuNoUV/ndgmPC89/ZpMECyN+3zvEIxnRRHwU7VTtFREUvAKKrBtE0Xoq1gCWm7TH5+vphuaztkNk07Jj4PwmbQTratBekKE5DkJcwBqXYfixGsLFcPZXB+yrRd7xeMXOAkAn/paC+k87LE1lsMPlhFJwYc/u1RbuUN8VnL3I9W16TlbxeQf5CHbWhT9nPbj4O0AY9pV54lx2N5eJwRJd1BrcpZ74UtqJWiy4FC8dibgOxa3yLCCoswgQfTWfRzBHsAVs+pm9eogTtuSX8kalcU4ZIFe8HW+s2gpAVi0Zmjg9fw4cMXrIABroAEegHpaVHig+RpaolG3x3ZtuxkAAAAAAAAAAAAA" alt="CreativeCore Orb" width="256" height="256">
             <span>MOD TEAM · COMMUNITY · CREATORS</span>
           </div>
