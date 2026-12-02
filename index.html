@@ -193,12 +193,13 @@
     .hero-emblem {
       width: 82%; max-width: 208px; height: auto; aspect-ratio: 1; object-fit: contain;
       image-rendering: pixelated; position: relative;
+      transform: translateY(10px); /* Logo in der Box leicht nach unten verschoben, damit es zentriert sitzt */
       filter: drop-shadow(0 14px 16px rgba(0,92,190,.22));
       animation: orb-float 6.5s ease-in-out infinite;
     }
     @keyframes orb-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+      0%, 100% { transform: translateY(10px); }
+      50% { transform: translateY(4px); }
     }
     .hero-copy { padding: 8px 0; }
     .hero-title { margin: 0; color: #071f50; font-size: clamp(52px, 5.2vw, 82px); line-height: .99; letter-spacing: -4.7px; font-weight: 790; }
@@ -902,7 +903,7 @@
           </div>
           <div class="about-panel about-mark glass-card stagger-3" aria-label="CreativeCore emblem">
             <img class="about-orb" src="data:image/webp;base64,UklGRtwDAABXRUJQVlA4WAoAAAAQAAAA/wAA/wAAQUxQSEEAAAABF0AgQFH4f9mNiAg+KIokxcHkmlybwMUnKaL/E8DUEG68w/H4hmdjGp4f/zX09Ds8Hr/8c3w2fvkev41fMV7CPwBWUDggdAMAANAhAJ0BKgABAAE+bTCRRaQjIZhdTFxABsSxt3BgAfwD8AMvP0C8TfrD/CdTfoFyuekX9ExfWKIJv6r2J8A+H/u/9s/aj2ruAenL1N4H7P5/oNaLhokerUpmSPVqUzIv7RT17QRcNEjWUr3BW/NHKbuK3d6d29AK8em4Ip69m4+VGUn6LKsiush9ee2Wpkli+zIH6RSmZubg5GTf6gvG6wY0E4KrYChb6qjWDJyWsomMurXNwcjJv8YREtfteoaErtIuxh43Krqz8uh4M3aoyYkrujUEJA0zZJgG1rHVmn0OYIfEH3Pj/F++qvAgsnwHN3PlvePIlrrnqoeRqu/lMbdi4aJHq1J1MEpBZmSPVqUzJHq1KZkjMAD7EYAABTZNiqmLsxk8YpIOyGIBO76ezAnCAl/9Bnna3SzXP8qOyayfY7A043Xh/EkQcIApcmxVTF2YyeMUkHZFZxZBSZd64fy+Wn+X2d0cXD5IkdN/SzDqqxcqkAr+Xgx1eBfmDeNtr8KSa3rM06P84KlKhw5tUsVnacloK3wPaJEm2N2KB86SaydYZQAM3w5Mbb5zj4QLf1ycCW708Roy9AcgsG34PWhcBaeG61MuqOIiBOBG+5t6PAPc5v/LqJvmRDctlRb0QsBYTfjHMRQM/NFT4iaR/J2Ks+Z2owHGfgck010ORFJHLwwimCNW8kDSQyIjINRke6BD3gijogxfcjGAzGWrVt43AdWDQLjkgsl9+Y8s9D8cI6MkuWfKDIX0BAHkXaM+ymugdlrqmkTHh7RUFMpKCeo9VxUp3EiOXKJ6hSAjjMDSKTBeySOa7MrLQIfUxHuNoUV/ndgmPC89/ZpMECyN+3zvEIxnRRHwU7VTtFREUvAKKrBtE0Xoq1gCWm7TH5+vphuaztkNk07Jj4PwmbQTratBekKE5DkJcwBqXYfixGsLFcPZXB+yrRd7xeMXOAkAn/paC+k87LE1lsMPlhFJwYc/u1RbuUN8VnL3I9W16TlbxeQf5CHbWhT9nPbj4O0AY9pV54lx2N5eJwRJd1BrcpZ74UtqJWiy4FC8dibgOxa3yLCCoswgQfTWfRzBHsAVs+pm9eogTtuSX8kalcU4ZIFe8HW+s2gpAVi0Zmjg9fw4cMXrIABroAEegHpaVHig+RpaolG3x3ZtuxkAAAAAAAAAAAAA" alt="CreativeCore Orb" width="256" height="256">
-            <span>MOD TEAM · COMMUNITY · CREATORS</span>
+            <span>MOD TEAM · COMMUNITY ·CREATORS</span>
           </div>
         </div>
       </div>
@@ -1206,8 +1207,6 @@
         for (let i = 0; i < nodes.length; i++) {
           nodePosition(nodes[i], time, currentScrollY, positions[i]);
         }
-        // Connection topology changes slowly; update it periodically instead of
-        // rebuilding degrees, lookup sets and candidate lists on every frame.
         if (time - lastConnectionUpdate >= CONNECTION_UPDATE_INTERVAL) {
           updateConnections(positions, time);
           lastConnectionUpdate = time;
